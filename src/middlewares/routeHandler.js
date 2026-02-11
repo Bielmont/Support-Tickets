@@ -1,5 +1,6 @@
 import {routes} from '../routes/index.js';
 import { Database } from '../dataBase/dataBase.js';
+import { extractQueryParams } from '../utils/exctractQueryParams.js';
 
 const database = new Database();
 
@@ -9,6 +10,14 @@ const route = routes.find((route) => {
 });
 
 if(route){
+    const routeParams = request.url.match(route.path);
+    const {query} = routeParams.groups;
+
+    request.query = query ? extractQueryParams(query): {};
+
+
+
+
     return route.controller({request, response, database});
 }
 
