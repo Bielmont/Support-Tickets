@@ -1,4 +1,7 @@
 import {routes} from '../routes/index.js';
+import { Database } from '../dataBase/dataBase.js';
+
+const database = new Database();
 
 export function routeHandler(request, response){
 const route = routes.find((route) => {
@@ -6,7 +9,7 @@ const route = routes.find((route) => {
 });
 
 if(route){
-    return route.controller({request, response});
+    return route.controller({request, response, database});
 }
 
 return response.writeHead(404).end();
