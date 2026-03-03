@@ -8,7 +8,7 @@ for await (const chunk of request) {
  try {
     request.body = JSON.parse(Buffer.concat(buffers).toString())
  } catch (error) {
-    request.body = null
+    request.body = {}
  }
 
  response.setHeader("Content-Type", "application/json")  

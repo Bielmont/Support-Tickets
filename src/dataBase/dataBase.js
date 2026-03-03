@@ -1,26 +1,26 @@
 import fs from "node:fs/promises"
 
-    const DATABASE_PATH = new URL("db.json", import.meta.url);
+const DATABASE_PATH = new URL("db.json", import.meta.url);
 
-    export class Database {
+export class Database {
     #database = {};
 
-constructor(){
+    constructor() {
         fs.readFile(DATABASE_PATH, "utf8")
-        .then((data)=>{
-        this.#database = JSON.parse(data);
-        })
-    .catch(()=>{
-        this.#persist();
-})
+            .then((data) => {
+                this.#database = JSON.parse(data);
+            })
+            .catch(() => {
+                this.#persist();
+            })
     }
 
-    #persist(){
+    #persist() {
         fs.writeFile(DATABASE_PATH, JSON.stringify(this.#database))
     }
 
-    insert(table, data){
-        if(Array.isArray(this.#database[table])){
+    insert(table, data) {
+        if (Array.isArray(this.#database[table])) {
             this.#database[table].push(data);
         } else {
             this.#database[table] = [data];
@@ -30,22 +30,21 @@ constructor(){
 
     }
 
-    select(table, filters){
-    let data = this.#database[table] ?? [];
+    select(table, filters) {
+        let data = this.#database[table] ?? [];
 
-    if(filters){
-        data = data.filter((row)=>{
-        return  Object.entries(filters)
-        .some(([key, value])=>{
-        return row[key].toLowerCase().includes(value.toLowerCase());
-        })
-    })
-        
-        
-
-    return data;
+        if (filters) {
+            data = data.filter((row) => {
+                return Object.entries(filters)
+                    .some(([key, value]) => {
+                        return row[key].toLowerCase().includes(value.toLowerCase());
+                    })
+            })
         }
+
+        // always return the dataset (filtered or full)
+        return data;
     }
 
-    
+
 }
