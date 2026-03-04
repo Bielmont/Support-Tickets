@@ -1,6 +1,7 @@
 import { create } from "../controllers/ticktes/create.js"
 import { index } from "../controllers/ticktes/index.js"
 import { update } from "../controllers/ticktes/uptade.js"
+import { updateStatus } from "../controllers/ticktes/updateStatus.js"
 
 export const tickets = [
     {
@@ -19,6 +20,12 @@ export const tickets = [
         method: "PUT",
         path: "/tickets/:id",
         controller: update,
+        
+    },
+    {
+        method: "PATCH",
+        path: "/tickets/:id/close",
+        controller: updateStatus,
         
     }
 ]
